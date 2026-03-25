@@ -73,8 +73,17 @@ alter publication supabase_realtime add table bookmarks;
 npm run dev
 ```
 
-## Bonus Feature: Search & Filter functionality
-I implemented **Real-time search & filter** directly on the dashboard. By typing into the search bar, the UI dynamically highlights any matches in both the URL or the title of the stored bookmarks. It makes finding a specific resource nearly instantaneous. 
+## Bonus Feature: Interactive Theme Selector & One-Click Copy
+As an added **Bonus Feature**, I implemented **One-Click URL Copying** on each bookmark card and an **Interactive Theme Selector** within the profile dropdown.
+- **Why I chose it (Theme Selector):** Often, users interact with text-heavy apps at varying times of day. Tailwind v4 relies purely on the OS system preference by default, which can be restrictive. Building an interactive System/Dark/Light override directly inside the Google Profile dropdown provides huge accessibility wins and makes the app meaningfully better to use in any lighting condition.
+- **Why I chose it (Copy Button):** The core intent of a bookmarking app is retrieving URLs later. A native dedicated copy button with instant visual feedback (turning into a green checkmark) saves users from having to individually highlight and manually copy text, drastically improving the UX.
+
+## Polished UI & Animations
+The entire frontend has been upgraded to feature a highly polished interface:
+- **Login screen**: Beautiful typing text effect on the main title perfectly integrated with glowing ambient background blobs and zoom-in entrance animations.
+- **Empty States**: Well-designed empty visual cues with custom SVG icons rather than blank screens.
+- **Responsive Layouts**: Intelligently structured so that avatar icons, dropdowns, and card views adapt from full desktop wide-view to compact mobile screens flawlessly.
+- **Real-time Search Highlights**: Dynamically highlights matches in both the URL or title across the UI when typing without latency.
 
 ## Real-Time Implementation Explanation
 Real-time syncing is handled using `@supabase/supabase-js`. 
